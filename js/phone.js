@@ -189,9 +189,9 @@
           <div class="lock__owner">${I.lock}<span>${esc(P.first)}'s phone · no passcode, he trusts you</span></div>
         </div>
         <div class="lock__notifs">
-          ${notif('about', '#8f7bff', 'KPMG India', 'now', `Welcome aboard, ${P.first}! 🎉 Your new role: <b>AI Engineer</b>.`)}
+          ${notif('career', '#3a3f4b', 'Career', 'now', `New role unlocked 🎉 <b>AI Engineer</b> @ ${esc(P.org)}.`)}
           ${notif('messages', '#11b765', 'Messages', '2m ago', `<b>${esc(P.first)}:</b> hey, you found my phone 👀 come say hi`)}
-          ${notif('work', '#ff3d7f', 'Projects', '1h ago', '7 projects shipped. Enterprise RAG cut query latency ~50%.')}
+          ${notif('work', '#ff3d7f', 'Projects', '1h ago', `${K.projects.length} projects inside. Enterprise RAG cut query latency ~50%.`)}
           ${notif('files', '#2b6cff', 'Files', 'yesterday', 'Kaushal_Resume.pdf is ready to download.')}
         </div>
         <div class="lock__bottom">
@@ -287,6 +287,8 @@
     locked = true;
     lock.hidden = false;
     screen.classList.add('is-locked');
+    syncInert();
+    $('.lock__unlock').focus({ preventScroll: true });
   }
   async function unlock(then) {
     if (!locked || lock.classList.contains('is-unlocking')) return;
@@ -302,6 +304,8 @@
     screen.classList.remove('is-locked');
     locked = false;
     sess.set('kos-unlocked', '1');
+    syncInert();
+    if (!then) $('.grid .icon', home).focus({ preventScroll: true });
     home.classList.add('is-arrive');
     setTimeout(() => { lock.hidden = true; lock.className = 'lock'; lock.style.transform = ''; home.classList.remove('is-arrive'); }, 600);
     if (then) then();
@@ -340,8 +344,9 @@
   }
 
   function show(app, sub, originEl) {
-    if (locked && app) { lock.hidden = true; screen.classList.remove('is-locked'); locked = false; sess.set('kos-unlocked', '1'); scheduleBanners(); }
-    doc.title = app ? `${APPS[app].title} — ${P.name}` : `${P.name} — ${P.role}, based in India`;
+    if (locked && app) { lock.hidden = true; screen.classList.remove('is-locked'); locked = false; sess.set('kos-unlocked', '1'); syncInert(); scheduleBanners(); }
+    const proj = app === 'work' && sub && K.projects.find((x) => x.slug === sub);
+    doc.title = proj ? `${proj.title} — ${P.name}` : app ? `${APPS[app].title} — ${P.name}` : `${P.name} — ${P.role}, based in India`;
     if (!app) { closeApp(); return; }
     if (current.app === app && current.el) {
       current.sub = sub;
@@ -352,7 +357,9 @@
     openApp(app, sub, originEl);
   }
 
+  function syncInert() { home.inert = locked || !!current.el; }
   function openApp(app, sub, originEl) {
+    stopJiggle();
     const el = doc.createElement('section');
     el.className = `app app--${app}`;
     el.setAttribute('role', 'dialog');
@@ -373,6 +380,7 @@
     requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-open')));
     el.focus({ preventScroll: true });
     if (APPS[app].badge) { const b = $(`[data-badge="${app}"]`); if (b) b.remove(); APPS[app].badge = 0; }
+    syncInert();
   }
 
   function closeApp(instant) {
@@ -380,13 +388,14 @@
     current = { app: null, sub: null, el: null };
     delete screen.dataset.app;
     home.classList.remove('is-behind');
+    syncInert();
     if (!el) return;
     if (el._cleanup) el._cleanup();
+    if (!instant && origin && origin.isConnected) origin.closest('.icon, .widget')?.focus({ preventScroll: true });
     if (instant || calm()) { el.remove(); return; }
     el.classList.remove('is-open');
     el.classList.add('is-closing');
     setTimeout(() => el.remove(), 420);
-    if (origin && origin.isConnected) origin.closest('.icon, .widget')?.focus({ preventScroll: true });
   }
 
   window.addEventListener('popstate', () => { const r = parseUrl(); show(r.app, r.sub); });
@@ -416,7 +425,8 @@
   }
   doc.addEventListener('keydown', (e) => {
     if (e.target.matches('input, textarea')) { if (e.key === 'Escape') e.target.blur(); return; }
-    if (locked && (e.key === 'ArrowUp' || (['Enter', ' '].includes(e.key) && !e.target.closest('button')))) { e.preventDefault(); unlock(); return; }
+    const onControl = e.target.closest('a, button, input, [tabindex]') && !lock.contains(e.target);
+    if (locked && !onControl && (e.key === 'ArrowUp' || (['Enter', ' '].includes(e.key) && !e.target.closest('button')))) { e.preventDefault(); unlock(); return; }
     if (e.key === 'Escape') {
       const back = current.el && $('.appbar__back:not([data-home])', current.el);
       if (back) back.click(); else goHomeOrBack();
@@ -436,7 +446,10 @@
     });
     const cancel = (e) => { if (timer && (!e || e.type !== 'pointermove' || Math.hypot(e.clientX - x0, e.clientY - y0) > 8)) { clearTimeout(timer); timer = null; } };
     home.addEventListener('pointermove', cancel);
-    home.addEventListener('pointerup', () => { cancel(); if (suppressClick) setTimeout(() => { suppressClick = false; }, 80); });
+    home.addEventListener('pointerup', () => cancel());
+    const release = () => { if (suppressClick) setTimeout(() => { suppressClick = false; }, 80); };
+    addEventListener('pointerup', release);
+    addEventListener('pointercancel', release);
     home.addEventListener('pointerleave', () => cancel());
     home.addEventListener('contextmenu', (e) => { if (e.target.closest('.icon')) e.preventDefault(); });
     $('.jiggle-done').addEventListener('click', stopJiggle);
@@ -523,7 +536,7 @@
       <p>${esc(p.lede)}</p>
       <div class="pills">${p.stack.map((x) => `<span>${esc(x)}</span>`).join('')}</div>
       ${p.outcomes.length ? `<div class="stats">${p.outcomes.map(([n, l]) => `<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('')}</div>` : ''}
-      <p class="footnote">Client work — the full write-up is still under NDA-shaped wraps.</p>
+      <p class="footnote">Full case study coming soon.</p>
       <button class="btn btn--ghost" type="button" data-close>Close</button>
     </div>`;
     const close = () => { s.classList.remove('is-in'); setTimeout(() => s.remove(), 350); };
@@ -753,7 +766,7 @@
     chatUI = { el, thread, renderMsg, drawReplies };
     chatLog.forEach(renderMsg);
     drawReplies();
-    if (!chatLog.length) say(['hey 👋', 'you found my phone. it\'s fine — everything on it is public.', 'ask me something:']);
+    if (!chatLog.length && !typing) say(['hey 👋', 'you found my phone. it\'s fine — everything on it is public.', 'ask me something:']);
     replies.addEventListener('click', (e) => {
       const b = e.target.closest('[data-q]');
       if (!b || typing) return;
@@ -816,7 +829,8 @@
       if (!line) return;
       hist.push(line); hi = hist.length;
       const [c, ...rest] = line.split(/\s+/);
-      const fn = cmds[c.toLowerCase()];
+      const k = c.toLowerCase();
+      const fn = Object.prototype.hasOwnProperty.call(cmds, k) ? cmds[k] : null;
       if (fn) fn(rest.join(' ').toLowerCase());
       else print(`command not found: ${esc(c)}. type <span class="k">help</span>`, 'err');
     };

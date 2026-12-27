@@ -30,7 +30,7 @@ window.KOS = {
   bio: [
     'I\'m Kaushal — an AI engineer with over two years of building production AI systems. I recently joined <a href="https://www.linkedin.com/company/kpmg-india" rel="noopener" target="_blank">KPMG India</a> as an AI engineer. Before that I was a data scientist at <a href="https://www.linkedin.com/company/nexuslink-services" rel="noopener" target="_blank">NexusLink Services</a>, where I worked across LLM applications, RAG, and audio ML.',
     'Most of what I do sits between research and infrastructure. I like the part of the job where a model finally meets real users, with all the latency, cost and reliability constraints that come with it. I write a lot of FastAPI, a lot of evaluation harnesses, and a healthy amount of glue code.',
-    'Earlier, I interned at <a href="https://www.linkedin.com/company/riveredge-analytics-pvt-ltd" rel="noopener" target="_blank">RiverEdge Analytics</a>, where I built a multimodal invoice-extraction pipeline.',
+    'Earlier, I interned at <a href="https://www.linkedin.com/company/riveredge-analytics-pvt-ltd" rel="noopener" target="_blank">RiverEdge Analytics</a>, where I built a multimodal invoice-extraction pipeline. I\'ve also shipped a handful of personal projects — they\'re in the Projects app.',
     'Outside of work I solve <a href="https://leetcode.com/kaushvl" rel="noopener" target="_blank">LeetCode</a> for fun (530-ish so far), read more ML papers than I can keep up with, and tinker with on-device inference.'
   ],
 
@@ -219,9 +219,9 @@ window.KOS = {
   ],
 
   uses: [
-    ['Editor', [['VS Code', 'Daily driver'], ['Theme', 'Whichever isn\'t tiring my eyes this week'], ['Font', 'Geist Mono · sometimes JetBrains Mono'], ['Copilot', 'On for boilerplate, off for the load-bearing bits']]],
+    ['Editor', [['VS Code', 'Daily driver. Vim mode on.'], ['Theme', 'Whichever isn\'t tiring my eyes this week'], ['Font', 'Geist Mono · sometimes JetBrains Mono'], ['Copilot', 'On for boilerplate, off for the load-bearing bits']]],
     ['Terminal', [['Shell', 'zsh + starship + a handful of aliases'], ['Multiplexer', 'tmux, for anything that lasts more than a coffee'], ['CLI tools', 'ripgrep, fd, fzf, bat, jq, httpie']]],
-    ['ML & AI', [['Frameworks', 'PyTorch · Transformers · scikit-learn'], ['LLM serving', 'vLLM · llama.cpp on-device'], ['Retrieval', 'Qdrant for prod · Pinecone for prototypes'], ['Experiments', 'MLflow · Weights & Biases'], ['Local models', 'LLaMA, Mistral, Qwen via Ollama']]],
+    ['ML & AI', [['Frameworks', 'PyTorch · Transformers · scikit-learn'], ['LLM serving', 'vLLM · llama.cpp on-device'], ['Retrieval', 'Qdrant for prod · Pinecone for prototypes'], ['Experiments', 'MLflow · Weights & Biases when the project asks for it'], ['Local models', 'LLaMA, Mistral, Qwen via Ollama / llama.cpp']]],
     ['Backend & infra', [['API', 'FastAPI · Uvicorn'], ['Databases', 'PostgreSQL · MongoDB · Redis'], ['Containers', 'Docker · Kubernetes when scale forces it'], ['Cloud', 'AWS · Oracle Cloud · the occasional GCP']]]
   ],
 
