@@ -2,37 +2,38 @@
 
 Personal portfolio for Kaushal Shukla — AI engineer.
 
+The whole site is **kOS**, a little phone you poke around in: lock screen → home screen → apps.
+On desktop the phone sits on a desk with handwritten notes and quick links; on a real phone it takes over the screen.
+
+| App | What it holds | URL |
+| --- | --- | --- |
+| Projects | work gallery + case studies | `/work/`, `/work/<slug>/` |
+| Kaushal | contact card: bio, how I work, stack | `/about/` |
+| Notes | writing (drafts) | `/writing/` |
+| Settings | uses / tools, dark mode, reduce motion | `/uses/` |
+| Career | jobs as wallet cards, impact as transactions | `/#career` |
+| Messages | scripted chat with quick replies | `/#messages` |
+| Terminal | interactive shell (`help`, `sudo hire kaushal`, …) | `/#terminal` |
+| Tunes | ML-pun playlist (no audio) | `/#tunes` |
+| Files | résumé download + jokes | `/#files` |
+
 ## Stack
 
 Hand-written static site. No framework, no build step.
 
-- HTML + CSS custom properties + a single small JS file
-- Geist / Geist Mono via Google Fonts
+- HTML shells + one CSS file + two JS files
+- Geist / Geist Mono / Caveat via Google Fonts
 - Deployed via GitHub Pages
 
 ## Structure
 
 ```
-index.html              home
-404.html                not found
-about/                  about + experience + values
-work/                   case study index
-  enterprise-rag/       full case study
-  audio-noise-reduction/full case study
-  smart-voicemail-llm/  short case study
-  employee-churn-predictor/
-  ai-productivity-assistant/
-writing/                posts list (placeholders)
-uses/                   tools & gear
-css/
-  base.css              reset, tokens, typography
-  site.css              all components
-js/
-  site.js               theme toggle, reveal, terminal animator, filters
-data/
-  projects.json         source of truth for work entries
-  posts.json            source of truth for posts
-images/                 assets + resume PDF
+index.html, about/, work/, work/<slug>/, writing/, uses/, 404.html
+                        identical shells (only <title>/<meta> differ); the URL picks the app
+css/phone.css           desk, phone frame, home screen, every app
+js/content.js           ALL site copy: person, projects, jobs, posts, uses, chat, tracks
+js/phone.js             kOS engine: router, lock/home screens, app renderers
+images/                 portrait + resume PDF
 ```
 
 ## Run locally
@@ -41,14 +42,12 @@ images/                 assets + resume PDF
 python -m http.server 5500
 ```
 
-Then open <http://localhost:5500/>.
+Then open <http://localhost:5500/>. (Unknown paths use `404.html` on GitHub Pages only.)
 
-## Theme
+## Editing content
 
-Light by default. Toggle in the header writes to `localStorage` under `ks-theme`. Falls back to `prefers-color-scheme`. All color tokens live as CSS variables in [css/base.css](css/base.css).
+Everything visible lives in [js/content.js](js/content.js).
 
-## Adding work
-
-1. Edit [data/projects.json](data/projects.json).
-2. Add a row in [work/index.html](work/index.html).
-3. Create `work/<slug>/index.html` using an existing case study as a template.
+- **New project:** add an entry to `projects`. To give it its own URL, also copy any `work/<slug>/index.html` shell to `work/<new-slug>/index.html` and update its `<title>`/description. Entries with `noPage: true` open as a bottom sheet instead.
+- **New job:** add to `jobs` (newest first). `tx` rows are `[title, detail, impact]`.
+- **Theme:** stored in `localStorage` under `ks-theme`, toggled in Settings; falls back to `prefers-color-scheme`. Colour tokens are CSS variables at the top of [css/phone.css](css/phone.css).
