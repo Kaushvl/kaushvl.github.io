@@ -127,7 +127,7 @@
       <ul class="quick">
         <li><a href="${P.resume}" download>Résumé <span>PDF ↓</span></a></li>
         <li><a href="mailto:${P.email}">Email <span>${esc(P.email)}</span></a></li>
-        <li><a href="${P.links.linkedin}" target="_blank" rel="noopener">LinkedIn <span>/in/kshl ↗</span></a></li>
+        <li><a href="${P.links.linkedin}" target="_blank" rel="noopener">LinkedIn <span>/in/kaushal-shukla-ai ↗</span></a></li>
         <li><a href="${P.links.github}" target="_blank" rel="noopener">GitHub <span>@kaushvl ↗</span></a></li>
       </ul>
       <p class="hand hand--sm">psst: open Terminal &amp; type<br><code>sudo hire kaushal</code></p>
@@ -581,7 +581,7 @@
         <h2 class="group-title">also on</h2>
         <div class="group">
           <a class="row row--link" href="${P.links.github}" target="_blank" rel="noopener"><span>GitHub</span><small>@kaushvl ↗</small></a>
-          <a class="row row--link" href="${P.links.linkedin}" target="_blank" rel="noopener"><span>LinkedIn</span><small>/in/kshl ↗</small></a>
+          <a class="row row--link" href="${P.links.linkedin}" target="_blank" rel="noopener"><span>LinkedIn</span><small>/in/kaushal-shukla-ai ↗</small></a>
           <a class="row row--link" href="${P.links.leetcode}" target="_blank" rel="noopener"><span>LeetCode</span><small>530-ish solved ↗</small></a>
           <a class="row row--link" href="${P.links.x}" target="_blank" rel="noopener"><span>X</span><small>@kaushvl ↗</small></a>
         </div>

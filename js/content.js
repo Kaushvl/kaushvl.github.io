@@ -12,7 +12,7 @@ window.KOS = {
     photo: '/images/mine_snap_1-removebg-preview.jpeg',
     links: {
       github: 'https://github.com/kaushvl',
-      linkedin: 'https://www.linkedin.com/in/kshl/',
+      linkedin: 'https://www.linkedin.com/in/kaushal-shukla-ai/',
       leetcode: 'https://leetcode.com/kaushvl',
       x: 'https://twitter.com/kaushvl'
     }
