@@ -1,6 +1,6 @@
 # kaushvl.github.io
 
-Personal portfolio for Kaushal Shukla — ML engineer.
+Personal portfolio for Kaushal Shukla — AI engineer.
 
 ## Stack
 

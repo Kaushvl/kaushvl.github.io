@@ -49,11 +49,11 @@
     const out = term.querySelector('.terminal__body');
     const lines = [
       { p: '$ ', t: 'whoami', kind: 'in' },
-      { p: '', t: 'kaushal — ml engineer · based in india', kind: 'out' },
+      { p: '', t: 'kaushal — ai engineer · based in india', kind: 'out' },
       { p: '$ ', t: 'cat focus.txt', kind: 'in' },
       { p: '', t: 'llms · rag · audio ml · agents', kind: 'out' },
       { p: '$ ', t: 'now', kind: 'in' },
-      { p: '', t: 'building production genai at nexuslink services', kind: 'out' },
+      { p: '', t: 'ai engineer at kpmg india', kind: 'out' },
       { p: '$ ', t: 'mail', kind: 'in' },
       { p: '', t: 'kaushal-shukla@outlook.com ↵', kind: 'out' }
     ];
